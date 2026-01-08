@@ -1,0 +1,25 @@
+{
+  "name": "tabungan-nikah",
+  "version": "1.0.0",
+  "description": "Aplikasi Tabungan Nikah AI",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "ai",
+    "financial"
+  ],
+  "author": "Mahasiswa",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.1",
+    "dotenv": "^16.3.1",
+    "electron-store": "^8.1.0"
+  }
+}

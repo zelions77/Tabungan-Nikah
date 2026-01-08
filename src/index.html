@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabungan Nikah AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- AUTH SECTION -->
+    <div id="auth-section" class="container">
+        <div class="auth-box">
+            <div class="logo">
+                <h1>💍 Tabungan Nikah</h1>
+                <p>Rencanakan masa depan bahagiamu</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-form">
+                <h2>Masuk</h2>
+                <input type="text" id="login-username" placeholder="Username">
+                <input type="password" id="login-password" placeholder="Password">
+                <button onclick="app.login()">Masuk</button>
+                <p class="switch-auth">Belum punya akun? <a href="#" onclick="app.showRegister()">Daftar</a></p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" style="display: none;">
+                <h2>Daftar Baru</h2>
+                <input type="text" id="reg-username" placeholder="Username">
+                <input type="password" id="reg-password" placeholder="Password">
+                <button onclick="app.register()">Daftar</button>
+                <p class="switch-auth">Sudah punya akun? <a href="#" onclick="app.showLogin()">Masuk</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboard-section" style="display: none;">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>💍 TabNikah</h2>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="app.nav('home')">🏠 Beranda</button>
+                <button class="nav-btn" onclick="app.nav('input')">📝 Input Data</button>
+                <button class="nav-btn" onclick="app.nav('analysis')">🤖 Analisis AI</button>
+                <button class="nav-btn" onclick="app.nav('settings')">⚙️ Pengaturan</button>
+                <button class="nav-btn logout" onclick="app.logout()">🚪 Keluar</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <!-- Header -->
+            <header>
+                <h2 id="page-title">Beranda</h2>
+                <div class="user-info">Halo, <span id="display-username">User</span></div>
+            </header>
+
+            <!-- Pages -->
+            <div id="page-home" class="page active">
+                <div class="stats-grid">
+                    <div class="card">
+                        <h3>Target Dana</h3>
+                        <div class="value" id="stat-target">Rp 0</div>
+                    </div>
+                    <div class="card">
+                        <h3>Terkumpul</h3>
+                        <div class="value" id="stat-collected">Rp 0</div>
+                    </div>
+                    <div class="card">
+                        <h3>Sisa Waktu</h3>
+                        <div class="value" id="stat-days">0 Hari</div>
+                    </div>
+                </div>
+                
+                <div class="card chart-container">
+                    <h3>Progres Tabungan</h3>
+                    <canvas id="progressChart"></canvas>
+                </div>
+            </div>
+
+            <div id="page-input" class="page" style="display: none;">
+                <div class="card form-card">
+                    <h3>Update Data Keuangan</h3>
+                    <div class="form-group">
+                        <label>Target Biaya Pernikahan (Rp)</label>
+                        <input type="number" id="input-target">
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Rencana Menikah</label>
+                        <input type="date" id="input-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Pendapatan Bulanan (Rp)</label>
+                        <input type="number" id="input-income">
+                    </div>
+                    <div class="form-group">
+                        <label>Pengeluaran Rutin (Rp)</label>
+                        <input type="number" id="input-expense">
+                    </div>
+                    <button class="primary-btn" onclick="app.saveFinancialData()">Simpan Data</button>
+                </div>
+
+                <div class="card form-card" style="margin-top: 20px;">
+                    <h3>Catat Tabungan Baru</h3>
+                    <div class="form-group">
+                        <label>Jumlah Ditabung (Rp)</label>
+                        <input type="number" id="input-saving-amount">
+                    </div>
+                    <button class="primary-btn" onclick="app.addSaving()">Tambah Tabungan</button>
+                </div>
+            </div>
+
+            <div id="page-analysis" class="page" style="display: none;">
+                <div class="card">
+                    <h3>💡 AI Financial Advisor</h3>
+                    <p>Dapatkan rekomendasi cerdas berdasarkan data keuanganmu.</p>
+                    <button class="ai-btn" onclick="app.requestAI()">Minta Analisis AI</button>
+                </div>
+
+                <div id="ai-result" class="card result-card" style="display: none;">
+                    <h4>Hasil Analisis:</h4>
+                    <div class="ai-content">
+                        <p><strong>Status:</strong> <span id="ai-feasibility"></span></p>
+                        <p><strong>Rekomendasi Tabungan:</strong> Rp <span id="ai-monthly"></span> / bulan</p>
+                        <p><strong>Analisis:</strong> <span id="ai-summary"></span></p>
+                        <div class="tips-box">
+                            <strong>Tips:</strong>
+                            <ul id="ai-tips"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-settings" class="page" style="display: none;">
+                <div class="card">
+                    <h3>Konfigurasi API</h3>
+                    <div class="form-group">
+                        <label>OpenRouter API Key</label>
+                        <input type="password" id="input-apikey" placeholder="sk-or-...">
+                    </div>
+                    <button class="primary-btn" onclick="app.saveSettings()">Simpan Kunci</button>
+                    <p class="info-text">*Kunci disimpan secara lokal di perangkat Anda.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/renderer.js"></script>
+</body>
+</html>
